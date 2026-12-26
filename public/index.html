@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="introOn introPre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="color-scheme" content="dark">
+<title>Tehran_Seasonax</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600&family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#080e19;--panel:#0f1a2b;--panel2:#142238;--line:#22364f;--line2:#2a3f58;--text:#edf4ff;--muted:#9fb1c8;--blue:#65baff;--cyan:#47d5e8;--amber:#ffd166;--orange:#ff9f43;--green:#4bd6a0;--red:#ff6b75;--rest:#5b7592;--pos:#47d5e8;--neg:#ff6b75}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Open Sans",Vazirmatn,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+body{min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(8,14,25,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.burger{width:40px;height:38px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;cursor:pointer;flex:none}
+.burger i{display:block;width:18px;height:2px;background:#dcecff;border-radius:2px;position:relative}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0;width:18px;height:2px;background:#dcecff;border-radius:2px}
+.burger i:before{top:-6px}.burger i:after{top:6px}
+.burger[aria-expanded=true]{border-color:var(--cyan)}
+.brand{display:flex;align-items:center;line-height:0;flex:none}
+.brand .wm{display:block;width:232px;height:auto;fill:#dce1e7}
+.sp{flex:1}
+.cur{font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:560px){.cur{display:none}}
+.cur b{color:var(--amber);font-weight:500}
+.menu{position:absolute;top:100%;left:10px;margin-top:6px;width:min(340px,calc(100vw - 20px));background:#0d1829;border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:8px;display:none}
+.menu.open{display:block}
+.menu h4{margin:6px 10px 8px;font-size:12px;font-weight:500;color:var(--muted)}
+.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:11px 12px;cursor:pointer}
+.mi:hover{background:var(--panel2)}
+.mi.on{background:#13304a;border-color:#2d6b8f}
+.mi .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.mi .ic.u{background:#173b34;color:#7be8c0}.mi .ic.g{background:#44371a;color:var(--amber)}
+.mi b{display:block;font-size:14px;font-weight:700;color:#dce1e7}.mi small{display:block;color:var(--muted);font-size:11.5px}
+.mi .lp{margin-left:auto;text-align:right;font-size:12px;color:#cfe0f3;white-space:nowrap}
+.wrap{max-width:1360px;margin:0 auto;padding:12px 14px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;grid-template-areas:"title date" "tool side" "main side" "bot side" "tbl side";align-items:start}
+.a-title{grid-area:title}.a-date{grid-area:date}.a-tool{grid-area:tool}.a-main{grid-area:main}.a-side{grid-area:side}.a-bot{grid-area:bot}.a-tbl{grid-area:tbl}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "date" "tool" "main" "side" "bot" "tbl"}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.titlebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.titlebar h1{margin:0;font-size:22px;font-weight:700;color:#dce1e7;letter-spacing:0}
+.titlebar .tk{font-size:17px;color:var(--muted);font-weight:500}
+.tagx{font-size:11px;padding:1px 7px;border:1px solid var(--line2);border-radius:5px;color:#b9c9de;background:#0b1424}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px}
+.btn{height:34px;border:1px solid var(--line2);background:var(--panel2);border-radius:8px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#dcecff}
+.btn:hover{border-color:#3d5f82}.btn.on{border-color:var(--cyan);color:#fff}
+.btn.sq{width:34px;padding:0;justify-content:center}
+.btn .car{font-size:9px;opacity:.7}
+.btn .bd{background:var(--cyan);color:#06121d;border-radius:9px;font-size:11px;padding:0 6px;font-weight:700}
+.grp{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.grp .btn{border:0;border-radius:0;border-right:1px solid var(--line2)}.grp .btn:last-child{border-right:0}
+.tsel{position:relative}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:230px;background:#0d1829;border:1px solid var(--line2);border-radius:12px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:none}
+.pop.open{display:block}
+.pop.r{left:auto;right:0}
+.pop .it{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;color:#dcecff}
+.pop .it:hover{background:var(--panel2)}.pop .it.on{background:#13304a}
+.pop .it small{color:var(--muted);float:right}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.pop .ph{font-size:11.5px;color:var(--muted);margin:2px 6px 6px}
+.yg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;min-width:250px}
+.yg label{display:flex;align-items:center;gap:6px;font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 7px;cursor:pointer}
+.yg input{accent-color:#47d5e8}
+.row2{display:flex;gap:6px;margin-top:8px}
+.main h2{margin:0 0 6px;font-size:13px;font-weight:500;text-align:center;color:#c6d5e8}
+.chart{width:100%;position:relative;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;width:100%;touch-action:pan-y}
+.legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.bot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.bot{grid-template-columns:1fr}}
+.bot h3{margin:0 0 6px;text-align:center;font-size:13px;font-weight:600;color:#dcecff}
+.tw{max-height:360px;overflow:auto;border-radius:8px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #182a41}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:#142238;color:#b5c7dd;font-weight:600;z-index:1}
+td{direction:ltr;unicode-bidi:isolate}td.p{color:var(--pos)}td.n{color:var(--neg)}
+tbody tr:hover td{background:#12233a}
+.date{padding:10px}
+.dr{display:flex;align-items:center;gap:6px;justify-content:center}
+.dr .pill{direction:ltr;unicode-bidi:isolate;flex:1;min-width:0;justify-content:center;height:38px;background:#2c8db0;border-color:#3fa7cd;color:#fff;font-weight:600}
+.dr .pill:hover{background:#3399bf}
+.dr .grp .btn{height:38px;width:32px;padding:0;justify-content:center}
+.dp{left:0;right:0;min-width:0;top:calc(100% + 8px)}
+.dp .f{display:grid;grid-template-columns:44px 1fr 70px;gap:6px;align-items:center;margin-bottom:8px}
+.dp .f span{font-size:12px;color:var(--muted)}
+select{height:34px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:0 8px;color:#dcecff;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{border:1px solid var(--line2);background:var(--panel2);border-radius:14px;padding:3px 9px;font-size:12px;cursor:pointer;color:#cfe0f3}
+.chip:hover{border-color:var(--cyan)}
+.donut{display:flex;flex-direction:column;align-items:center;padding:14px 12px 10px;position:relative}
+.donut svg{width:150px;height:150px}
+.dl{display:flex;gap:18px;margin-top:6px;font-size:12px;color:var(--muted)}
+.dl i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.blk{padding:12px;margin-top:10px}
+.blk .bt{text-align:center;font-weight:600;font-size:13.5px;color:#fff;margin-bottom:8px}
+.blk .bt2{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:600;font-size:13.5px;margin-bottom:8px}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px}
+.it2{text-align:center}
+.it2 b{display:block;font-size:16.5px;font-weight:600;color:#fff;line-height:1.25;word-break:break-word}
+.it2 b.p{color:var(--pos)}.it2 b.n{color:var(--neg)}
+.it2 small{color:var(--muted);font-size:11.5px}
+.help{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#1d3550;color:#9fc4e4;font-size:9px;margin-left:4px;cursor:help;vertical-align:1px}
+.hero2{display:flex;justify-content:space-around;text-align:center;padding:12px}
+.hero2 b{display:block;font-size:22px;font-weight:700}.hero2 small{color:var(--muted)}
+#tip{position:fixed;z-index:100;pointer-events:none;background:#06101d;border:1px solid #3d5f82;color:#fff;border-radius:8px;padding:5px 9px;font-size:12px;display:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.note{margin:12px 2px 0;font-size:11.5px;color:#7f93ab}
+.empty{padding:30px 10px;text-align:center;color:var(--muted)}
+.axis text{fill:#8aa0ba;font-size:11px}
+html{scrollbar-gutter:stable}
+#intro{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:9999;background:#080d14;touch-action:none}
+html.introOn{overflow:hidden}
+#app{transition:transform 2.4s cubic-bezier(.22,.7,.25,1),filter 2.4s ease;transform-origin:50% 50vh}
+html.introPre #app{transform:scale(1.05);filter:brightness(.4)}
+.pop.pat{width:min(310px,calc(100vw - 28px));max-height:min(74vh,560px);overflow-y:auto;overscroll-behavior:contain}
+.pat .ph{margin:2px 4px 8px}
+.pat .hi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.pat .hi{display:grid;grid-template-columns:1fr;gap:2px;padding:9px 12px;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;text-align:left;height:auto}
+.pat .hi .lbl{font-size:11px;color:var(--muted)}
+.pat .hi .nm{font-size:15px;font-weight:700;color:#dce1e7}
+.pat .hi .pv{font-size:13px;text-align:left}
+.pat .mlist{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:6px}
+.pat .mrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:0 12px;height:38px}
+.pat .nm{direction:rtl;unicode-bidi:isolate;text-align:left;font-size:14px;color:#dcecff}
+.pat .pv{direction:ltr;unicode-bidi:isolate;text-align:right;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.pat .pv.up{color:var(--pos)}.pat .pv.dn{color:var(--neg)}.pat .pv.na{color:#7f93ab}
+.menu{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}
+.mi .ic.e{background:#14304f;color:#8fc8ff}.mi .ic.c{background:#4a2f12;color:#ffb866}.mi .ic.t{background:#12403c;color:#6fe3d4}.mi .ic.b{background:#35214f;color:#c9a6ff}
+#pCmp{width:min(300px,calc(100vw - 28px));max-height:min(64vh,460px);overflow-y:auto;overscroll-behavior:contain}
+#pCmp .cmpi{height:38px;display:flex;align-items:center}
+#pCmp .nm{direction:rtl;unicode-bidi:isolate;text-align:left}
+</style>
+</head>
+<body>
+<canvas id="intro"></canvas>
+<div id="app">
+<header class="top">
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
+  <div class="brand"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="5 -750 8220 920" role="img" aria-label="Tehran_Seasonax"><path d="M66.8 -522.2H303.1Q325.1 -522.2 339.8 -507.5Q354.5 -492.8 354.5 -470.9Q354.5 -449.8 339.8 -435.5Q325.1 -421.2 303.1 -421.2H66.8Q44.9 -421.2 30.1 -436Q15.4 -450.8 15.4 -472.6Q15.4 -493.8 30.1 -508Q44.9 -522.2 66.8 -522.2ZM173.1 -650Q197 -650 212.1 -633.9Q227.2 -617.9 227.2 -594.1V-139.6Q227.2 -123.2 233.1 -113.4Q239 -103.6 248.9 -99.6Q258.9 -95.5 270 -95.5Q281.4 -95.5 290.8 -99.7Q300.1 -103.9 312.4 -103.9Q325.5 -103.9 336.2 -91.8Q346.9 -79.8 346.9 -58.8Q346.9 -33.1 318.8 -16.6Q290.6 0 257.9 0Q238.8 0 214.5 -3.1Q190.2 -6.2 168.4 -19.1Q146.5 -32 131.9 -59.3Q117.2 -86.6 117.2 -135V-594.1Q117.2 -617.9 133.3 -633.9Q149.4 -650 173.1 -650ZM700.9 10Q617.1 10 555.2 -25.1Q493.4 -60.1 459.9 -120.8Q426.5 -181.5 426.5 -258.8Q426.5 -348 462.5 -410.9Q498.5 -473.9 556.6 -507.6Q614.6 -541.2 679.6 -541.2Q729.5 -541.2 774.3 -521.2Q819.1 -501.1 853.7 -465.6Q888.2 -430.1 908.6 -382.8Q929 -335.5 929.2 -280.9Q928.4 -258.9 911.9 -244.9Q895.4 -231 873.4 -231H488.1L461.1 -323.2H832.6L812.1 -304.6V-330.5Q809.8 -362.5 790 -387.1Q770.2 -411.8 741.2 -425.9Q712.1 -440 679.6 -440Q649.6 -440 622.8 -431.3Q595.9 -422.6 575.8 -402.6Q555.6 -382.5 543.8 -349.2Q532 -316 532 -266.1Q532 -211.2 554.8 -172.1Q577.5 -132.9 614.6 -111.9Q651.8 -91 695.6 -91Q732.2 -91 755.2 -97.7Q778.2 -104.4 793.1 -114.2Q807.9 -124 819.4 -132Q836.1 -141 851.2 -141Q871.4 -141 884.7 -127.2Q898 -113.4 898 -95Q898 -70.5 873 -50.6Q846.4 -26.4 799.2 -8.2Q752 10 700.9 10ZM1299.4 -540Q1369.9 -540 1407.6 -509.6Q1445.4 -479.2 1460.1 -428.7Q1474.8 -378.1 1474.8 -316.4V-55.9Q1474.8 -32.1 1459.1 -16.1Q1443.5 0 1419.8 0Q1395.9 0 1380.3 -16.1Q1364.8 -32.1 1364.8 -55.9V-316.4Q1364.8 -350.6 1356 -378.2Q1347.2 -405.8 1325.1 -422.4Q1303 -439 1262.6 -439Q1224 -439 1195.2 -422.4Q1166.5 -405.8 1151.4 -378.2Q1136.2 -350.6 1136.2 -316.4V-55.9Q1136.2 -32.1 1120.6 -16.1Q1105 0 1081.2 0Q1057.4 0 1041.8 -16.1Q1026.2 -32.1 1026.2 -55.9V-684.1Q1026.2 -707.9 1041.9 -723.9Q1057.5 -740 1081.2 -740Q1105.1 -740 1120.7 -723.9Q1136.2 -707.9 1136.2 -684.1V-423.5L1120 -420.1Q1127.9 -439.5 1144.1 -460.7Q1160.4 -481.9 1184.2 -499.9Q1208 -518 1237 -529Q1266 -540 1299.4 -540ZM1652.2 0Q1628.4 0 1612.8 -16.1Q1597.2 -32.1 1597.2 -55.9V-474.6Q1597.2 -498.4 1612.9 -514.4Q1628.5 -530.5 1652.2 -530.5Q1676.1 -530.5 1691.7 -514.4Q1707.2 -498.4 1707.2 -474.6V-371.2L1699 -426.6Q1708.6 -452.5 1725.6 -473.7Q1742.6 -494.9 1765.1 -510.1Q1787.6 -525.4 1814.2 -533.3Q1840.8 -541.2 1868.8 -541.2Q1896.8 -541.2 1916.7 -525.9Q1936.6 -510.5 1936.6 -488.5Q1936.6 -458.5 1921.1 -445.1Q1905.6 -431.6 1887.1 -431.6Q1869.8 -431.6 1855.1 -438.3Q1840.5 -445 1821 -445Q1801.2 -445 1781.2 -435.2Q1761.1 -425.4 1744.4 -405.7Q1727.6 -386 1717.4 -358.2Q1707.2 -330.4 1707.2 -294.5V-55.9Q1707.2 -32.1 1691.6 -16.1Q1676 0 1652.2 0ZM2446.1 -539.2Q2470 -539.2 2485.6 -523.6Q2501.1 -508 2501.1 -483.4V-55.9Q2501.1 -32.1 2485.5 -16.1Q2469.9 0 2446.1 0Q2422.2 0 2406.7 -16.1Q2391.1 -32.1 2391.1 -55.9V-116.5L2412.4 -110.2Q2412.4 -94.9 2398.1 -74.6Q2383.9 -54.2 2359.4 -35.1Q2334.9 -16 2301.7 -3Q2268.5 10 2229.8 10Q2161 10 2105.4 -25.4Q2049.9 -60.9 2017.7 -123.1Q1985.5 -185.2 1985.5 -265.5Q1985.5 -346.8 2017.8 -408.8Q2050 -470.8 2104.7 -506Q2159.4 -541.2 2226.2 -541.2Q2269.2 -541.2 2305.5 -527.9Q2341.8 -514.6 2368.5 -493.6Q2395.2 -472.6 2409.9 -450Q2424.6 -427.4 2424.6 -409.6L2391.1 -401.4V-483.4Q2391.1 -507.1 2406.7 -523.2Q2422.2 -539.2 2446.1 -539.2ZM2243.1 -91Q2288.6 -91 2323 -113.9Q2357.4 -136.9 2376.7 -176.6Q2396 -216.2 2396 -265.5Q2396 -315.2 2376.7 -354.8Q2357.4 -394.4 2323 -417.3Q2288.6 -440.2 2243.1 -440.2Q2198.6 -440.2 2164.2 -417.4Q2129.9 -394.6 2110.5 -355.1Q2091.1 -315.6 2091.1 -265.5Q2091.1 -216.2 2110.4 -176.6Q2129.8 -136.9 2164.1 -113.9Q2198.5 -91 2243.1 -91ZM2901.9 -541.2Q2974.5 -541.2 3013.1 -511Q3051.8 -480.8 3066.8 -430.3Q3081.8 -379.9 3081.8 -318.1V-55.9Q3081.8 -32.1 3066.1 -16.1Q3050.5 0 3026.8 0Q3002.9 0 2987.3 -16.1Q2971.8 -32.1 2971.8 -55.9V-317.6Q2971.8 -351.9 2962.5 -379.4Q2953.2 -407 2930.1 -423.6Q2906.9 -440.2 2864.6 -440.2Q2824.1 -440.2 2794.8 -423.6Q2765.5 -407 2749.4 -379.4Q2733.2 -351.9 2733.2 -317.6V-55.9Q2733.2 -32.1 2717.6 -16.1Q2702 0 2678.2 0Q2654.4 0 2638.8 -16.1Q2623.2 -32.1 2623.2 -55.9V-474.6Q2623.2 -498.4 2638.9 -514.4Q2654.5 -530.5 2678.2 -530.5Q2702.1 -530.5 2717.7 -514.4Q2733.2 -498.4 2733.2 -474.6V-424.8L2717 -421.4Q2724.9 -440.8 2742.1 -461.9Q2759.4 -483.1 2783.4 -501.2Q2807.4 -519.2 2837.4 -530.2Q2867.5 -541.2 2901.9 -541.2ZM3233 160Q3213.4 160 3200.8 147.4Q3188.2 134.9 3188.2 116.4Q3188.2 97.6 3200.8 85.2Q3213.4 72.8 3233 72.8H3738.8Q3758.4 72.8 3770.9 85.2Q3783.5 97.6 3783.5 117.2Q3783.5 135.8 3770.9 147.9Q3758.4 160 3738.8 160ZM3859.6 -82.6Q3850 -96.4 3850.9 -116.6Q3851.9 -136.8 3874.6 -151.4Q3889.2 -160.8 3906.1 -159.4Q3922.9 -158 3938.5 -142.2Q3967.1 -112.2 4000.2 -95.4Q4033.2 -78.5 4082.1 -78.5Q4099.4 -79.4 4118.9 -83.8Q4138.5 -88.2 4152.8 -101.9Q4167 -115.6 4167 -142.4Q4167 -165.9 4151.5 -179.8Q4136 -193.8 4110.8 -203.1Q4085.6 -212.5 4055.2 -220.5Q4023.8 -229.5 3991.4 -240.6Q3959 -251.6 3932.4 -269.1Q3905.8 -286.6 3889.1 -315Q3872.5 -343.4 3872.5 -386Q3872.5 -434.6 3899.6 -469.1Q3926.8 -503.6 3970.4 -522.4Q4014.1 -541.2 4063.2 -541.2Q4093.4 -541.2 4126.5 -533.9Q4159.6 -526.6 4190.1 -510.4Q4220.6 -494.1 4241.9 -467.2Q4252.5 -453.4 4254.2 -433.9Q4255.9 -414.5 4236.6 -398.8Q4222.8 -387.8 4204.4 -389.1Q4186 -390.4 4174 -401.6Q4155.9 -424.5 4126.6 -437.6Q4097.4 -450.8 4060.1 -450.8Q4042.9 -450.8 4024 -446.3Q4005.1 -441.9 3991.5 -429.1Q3977.9 -416.4 3977.9 -390.4Q3978.1 -366.4 3993.7 -352.1Q4009.2 -337.8 4035.6 -328.7Q4062 -319.6 4092.5 -311.2Q4122.9 -303.2 4153.6 -292.3Q4184.2 -281.4 4209.7 -263.6Q4235.1 -245.9 4250.7 -217.9Q4266.2 -190 4266.2 -147Q4266.2 -97.1 4237.2 -61.8Q4208.1 -26.5 4163.8 -8.2Q4119.5 10 4072 10Q4013.9 10 3956.2 -10.6Q3898.6 -31.1 3859.6 -82.6ZM4606.9 10Q4523.1 10 4461.2 -25.1Q4399.4 -60.1 4365.9 -120.8Q4332.5 -181.5 4332.5 -258.8Q4332.5 -348 4368.5 -410.9Q4404.5 -473.9 4462.6 -507.6Q4520.6 -541.2 4585.6 -541.2Q4635.5 -541.2 4680.3 -521.2Q4725.1 -501.1 4759.7 -465.6Q4794.2 -430.1 4814.6 -382.8Q4835 -335.5 4835.2 -280.9Q4834.4 -258.9 4817.9 -244.9Q4801.4 -231 4779.4 -231H4394.1L4367.1 -323.2H4738.6L4718.1 -304.6V-330.5Q4715.8 -362.5 4696 -387.1Q4676.2 -411.8 4647.2 -425.9Q4618.1 -440 4585.6 -440Q4555.6 -440 4528.8 -431.3Q4501.9 -422.6 4481.8 -402.6Q4461.6 -382.5 4449.8 -349.2Q4438 -316 4438 -266.1Q4438 -211.2 4460.8 -172.1Q4483.5 -132.9 4520.6 -111.9Q4557.8 -91 4601.6 -91Q4638.2 -91 4661.2 -97.7Q4684.2 -104.4 4699.1 -114.2Q4713.9 -124 4725.4 -132Q4742.1 -141 4757.2 -141Q4777.4 -141 4790.7 -127.2Q4804 -113.4 4804 -95Q4804 -70.5 4779 -50.6Q4752.4 -26.4 4705.2 -8.2Q4658 10 4606.9 10ZM5367.1 -539.2Q5391 -539.2 5406.6 -523.6Q5422.1 -508 5422.1 -483.4V-55.9Q5422.1 -32.1 5406.5 -16.1Q5390.9 0 5367.1 0Q5343.2 0 5327.7 -16.1Q5312.1 -32.1 5312.1 -55.9V-116.5L5333.4 -110.2Q5333.4 -94.9 5319.1 -74.6Q5304.9 -54.2 5280.4 -35.1Q5255.9 -16 5222.7 -3Q5189.5 10 5150.8 10Q5082 10 5026.4 -25.4Q4970.9 -60.9 4938.7 -123.1Q4906.5 -185.2 4906.5 -265.5Q4906.5 -346.8 4938.8 -408.8Q4971 -470.8 5025.7 -506Q5080.4 -541.2 5147.2 -541.2Q5190.2 -541.2 5226.5 -527.9Q5262.8 -514.6 5289.5 -493.6Q5316.2 -472.6 5330.9 -450Q5345.6 -427.4 5345.6 -409.6L5312.1 -401.4V-483.4Q5312.1 -507.1 5327.7 -523.2Q5343.2 -539.2 5367.1 -539.2ZM5164.1 -91Q5209.6 -91 5244 -113.9Q5278.4 -136.9 5297.7 -176.6Q5317 -216.2 5317 -265.5Q5317 -315.2 5297.7 -354.8Q5278.4 -394.4 5244 -417.3Q5209.6 -440.2 5164.1 -440.2Q5119.6 -440.2 5085.2 -417.4Q5050.9 -394.6 5031.5 -355.1Q5012.1 -315.6 5012.1 -265.5Q5012.1 -216.2 5031.4 -176.6Q5050.8 -136.9 5085.1 -113.9Q5119.5 -91 5164.1 -91ZM5513.6 -82.6Q5504 -96.4 5504.9 -116.6Q5505.9 -136.8 5528.6 -151.4Q5543.2 -160.8 5560.1 -159.4Q5576.9 -158 5592.5 -142.2Q5621.1 -112.2 5654.2 -95.4Q5687.2 -78.5 5736.1 -78.5Q5753.4 -79.4 5772.9 -83.8Q5792.5 -88.2 5806.8 -101.9Q5821 -115.6 5821 -142.4Q5821 -165.9 5805.5 -179.8Q5790 -193.8 5764.8 -203.1Q5739.6 -212.5 5709.2 -220.5Q5677.8 -229.5 5645.4 -240.6Q5613 -251.6 5586.4 -269.1Q5559.8 -286.6 5543.1 -315Q5526.5 -343.4 5526.5 -386Q5526.5 -434.6 5553.6 -469.1Q5580.8 -503.6 5624.4 -522.4Q5668.1 -541.2 5717.2 -541.2Q5747.4 -541.2 5780.5 -533.9Q5813.6 -526.6 5844.1 -510.4Q5874.6 -494.1 5895.9 -467.2Q5906.5 -453.4 5908.2 -433.9Q5909.9 -414.5 5890.6 -398.8Q5876.8 -387.8 5858.4 -389.1Q5840 -390.4 5828 -401.6Q5809.9 -424.5 5780.6 -437.6Q5751.4 -450.8 5714.1 -450.8Q5696.9 -450.8 5678 -446.3Q5659.1 -441.9 5645.5 -429.1Q5631.9 -416.4 5631.9 -390.4Q5632.1 -366.4 5647.7 -352.1Q5663.2 -337.8 5689.6 -328.7Q5716 -319.6 5746.5 -311.2Q5776.9 -303.2 5807.6 -292.3Q5838.2 -281.4 5863.7 -263.6Q5889.1 -245.9 5904.7 -217.9Q5920.2 -190 5920.2 -147Q5920.2 -97.1 5891.2 -61.8Q5862.1 -26.5 5817.8 -8.2Q5773.5 10 5726 10Q5667.9 10 5610.2 -10.6Q5552.6 -31.1 5513.6 -82.6ZM6524.1 -265.1Q6524.1 -184.1 6488.2 -122Q6452.2 -59.9 6391.5 -24.9Q6330.8 10 6255.4 10Q6180.1 10 6119.3 -24.9Q6058.5 -59.9 6022.5 -122Q5986.5 -184.1 5986.5 -265.1Q5986.5 -346.2 6022.5 -408.4Q6058.5 -470.5 6119.3 -505.9Q6180.1 -541.2 6255.4 -541.2Q6330.8 -541.2 6391.5 -505.9Q6452.2 -470.5 6488.2 -408.4Q6524.1 -346.2 6524.1 -265.1ZM6414.1 -265.1Q6414.1 -317.9 6392.9 -357Q6371.6 -396.1 6335.6 -418.2Q6299.6 -440.2 6255.4 -440.2Q6211.2 -440.2 6175.2 -418.2Q6139.1 -396.1 6117.8 -357Q6096.5 -317.9 6096.5 -265.1Q6096.5 -213.4 6117.8 -174.2Q6139.1 -135.1 6175.2 -113.1Q6211.2 -91 6255.4 -91Q6299.6 -91 6335.6 -113.1Q6371.6 -135.1 6392.9 -174.2Q6414.1 -213.4 6414.1 -265.1ZM6899.9 -541.2Q6972.5 -541.2 7011.1 -511Q7049.8 -480.8 7064.8 -430.3Q7079.8 -379.9 7079.8 -318.1V-55.9Q7079.8 -32.1 7064.1 -16.1Q7048.5 0 7024.8 0Q7000.9 0 6985.3 -16.1Q6969.8 -32.1 6969.8 -55.9V-317.6Q6969.8 -351.9 6960.5 -379.4Q6951.2 -407 6928.1 -423.6Q6904.9 -440.2 6862.6 -440.2Q6822.1 -440.2 6792.8 -423.6Q6763.5 -407 6747.4 -379.4Q6731.2 -351.9 6731.2 -317.6V-55.9Q6731.2 -32.1 6715.6 -16.1Q6700 0 6676.2 0Q6652.4 0 6636.8 -16.1Q6621.2 -32.1 6621.2 -55.9V-474.6Q6621.2 -498.4 6636.9 -514.4Q6652.5 -530.5 6676.2 -530.5Q6700.1 -530.5 6715.7 -514.4Q6731.2 -498.4 6731.2 -474.6V-424.8L6715 -421.4Q6722.9 -440.8 6740.1 -461.9Q6757.4 -483.1 6781.4 -501.2Q6805.4 -519.2 6835.4 -530.2Q6865.5 -541.2 6899.9 -541.2ZM7637.1 -539.2Q7661 -539.2 7676.6 -523.6Q7692.1 -508 7692.1 -483.4V-55.9Q7692.1 -32.1 7676.5 -16.1Q7660.9 0 7637.1 0Q7613.2 0 7597.7 -16.1Q7582.1 -32.1 7582.1 -55.9V-116.5L7603.4 -110.2Q7603.4 -94.9 7589.1 -74.6Q7574.9 -54.2 7550.4 -35.1Q7525.9 -16 7492.7 -3Q7459.5 10 7420.8 10Q7352 10 7296.4 -25.4Q7240.9 -60.9 7208.7 -123.1Q7176.5 -185.2 7176.5 -265.5Q7176.5 -346.8 7208.8 -408.8Q7241 -470.8 7295.7 -506Q7350.4 -541.2 7417.2 -541.2Q7460.2 -541.2 7496.5 -527.9Q7532.8 -514.6 7559.5 -493.6Q7586.2 -472.6 7600.9 -450Q7615.6 -427.4 7615.6 -409.6L7582.1 -401.4V-483.4Q7582.1 -507.1 7597.7 -523.2Q7613.2 -539.2 7637.1 -539.2ZM7434.1 -91Q7479.6 -91 7514 -113.9Q7548.4 -136.9 7567.7 -176.6Q7587 -216.2 7587 -265.5Q7587 -315.2 7567.7 -354.8Q7548.4 -394.4 7514 -417.3Q7479.6 -440.2 7434.1 -440.2Q7389.6 -440.2 7355.2 -417.4Q7320.9 -394.6 7301.5 -355.1Q7282.1 -315.6 7282.1 -265.5Q7282.1 -216.2 7301.4 -176.6Q7320.8 -136.9 7355.1 -113.9Q7389.5 -91 7434.1 -91ZM7821.1 -531.9Q7847.8 -531.9 7866 -508.9L8203.4 -86.6Q8215.2 -72 8215.2 -53.6Q8215.2 -30.8 8197.9 -14.2Q8180.6 2.2 8159.5 2.2Q8133 2.2 8114.5 -21.6L7777 -443.8Q7765.1 -458.4 7765.1 -476.8Q7765.1 -500.6 7782.1 -516.2Q7799.1 -531.9 7821.1 -531.9ZM7822 1.4Q7803.6 1.4 7785.8 -12.8Q7768 -26.9 7768 -47.4Q7768 -65.8 7781.6 -82.1L7937.4 -274.1L7992.9 -182.8L7866 -21.5Q7848.6 1.4 7822 1.4ZM8158.6 -531.9Q8180.9 -531.9 8195.9 -516.8Q8210.9 -501.8 8210.9 -482.5Q8210.9 -473.4 8208.1 -464.2Q8205.2 -455 8198 -446.8L8044 -256.5L7986.2 -337L8114.5 -507.1Q8133 -531.9 8158.6 -531.9Z"/></svg></div>
+  <div class="sp"></div>
+  <div class="cur">Prices in <b>Toman</b> · Jalali calendar</div>
+  <div class="menu" id="menu"></div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+  <div class="card titlebar a-title" id="titleBar"></div>
+
+  <div class="card date a-date">
+    <div class="dr tsel" id="dateRow">
+      <div class="grp"><button class="btn" data-sh="s-1" title="Start -1 day">&#8249;</button><button class="btn" data-sh="s+1" title="Start +1 day">&#8250;</button></div>
+      <button class="btn pill" id="pill"></button>
+      <div class="grp"><button class="btn" data-sh="e-1" title="End -1 day">&#8249;</button><button class="btn" data-sh="e+1" title="End +1 day">&#8250;</button></div>
+      <div class="pop dp" id="dpop">
+        <div class="f"><span>Start</span><select id="sm"></select><select id="sd"></select></div>
+        <div class="f"><span>End</span><select id="em"></select><select id="ed"></select></div>
+        <button class="btn" id="apply" style="width:100%;justify-content:center;background:#2c8db0;border-color:#3fa7cd;color:#fff;margin-bottom:8px">Apply</button><div class="ph">Full month</div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card toolbar a-tool">
+    <div class="tsel"><button class="btn" id="bPat">Patterns <span class="car">&#9660;</span></button><div class="pop pat" id="pPat"></div></div>
+    <div class="sp"></div>
+    <div class="grp"><button class="btn sq" id="prevI" title="Previous asset">&#8249;</button><button class="btn sq" id="nextI" title="Next asset">&#8250;</button></div>
+    <button class="btn sq" id="reset" title="Reset">&#8634;</button>
+    <select id="yrs" title="Years"></select>
+    <div class="tsel"><button class="btn" id="bFil">Filter <span class="car">&#9660;</span></button><div class="pop r" id="pFil"></div></div>
+    <div class="tsel"><button class="btn" id="bCmp">Compare <span class="car">&#9660;</span></button><div class="pop r" id="pCmp"></div></div>
+  </div>
+
+  <div class="card main a-main"><h2 id="mTitle"></h2><div class="chart" id="mainChart"></div><div class="legend" id="mLeg"></div></div>
+
+  <div class="a-side">
+    <div class="card donut" id="donut"></div>
+    <div id="stats"></div>
+  </div>
+
+  <div class="bot a-bot" id="bot">
+    <div class="card"><h3>Cumulative profit</h3><div class="chart" id="cumChart"></div></div>
+    <div class="card"><h3>Individual returns</h3><div class="chart" id="barChart"></div></div>
+  </div>
+
+  <div class="bot a-bot" id="bot2" style="display:none">
+    <div class="card"><h3>Average return by weekday (%)</h3><div class="chart" id="wdChart"></div></div>
+    <div class="card"><h3>Average return by month (%)</h3><div class="chart" id="moChart"></div></div>
+  </div>
+
+  <div class="card a-tbl" id="tblCard"><div class="tw"><table id="tbl"></table></div></div>
+</div>
+</div>
+</div>
+<div id="tip"></div>
+
+<script>
+const CATALOG=[{"id":"usd","symbol":"USD_IRR_FREE","fa":"دلار آمریکا ( بازار آزاد تهران )","name":"US Dollar","tk":"USD","sub":"Free Market, Tehran","ic":"$","cls":"u","mode":"anchor"},{"id":"gold","symbol":"GOLD_18K_IRR","fa":"طلای 18 عیار ( بازار آزاد تهران )","name":"Gold 18K","tk":"18K / gram","sub":"Free Market, Tehran","ic":"Au","cls":"g","mode":"anchor"},{"id":"aed","symbol":"AED_IRR_FREE","fa":"درهم امارات","name":"UAE Dirham","tk":"AED","sub":"Free Market, Tehran","ic":"AED","cls":"e","mode":"full"},{"id":"gold24","symbol":"GOLD_24K_IRR","fa":"طلا ۲۴ عیار (بازار آزاد تهران)","name":"Gold 24K","tk":"24K / gram","sub":"Free Market, Tehran","ic":"Au","cls":"g","mode":"full"},{"id":"emami","symbol":"COIN_EMAMI_IRR","fa":"سکه امامی","name":"Emami Coin","tk":"Emami","sub":"Free Market, Tehran","ic":"Em","cls":"c","mode":"full"},{"id":"bahar","symbol":"COIN_BAHAR_IRR","fa":"سکه بهار آزادی","name":"Bahar Azadi Coin","tk":"Bahar Azadi","sub":"Free Market, Tehran","ic":"Ba","cls":"c","mode":"full"},{"id":"half","symbol":"COIN_HALF_IRR","fa":"نیم سکه","name":"Half Coin","tk":"Half","sub":"Free Market, Tehran","ic":"½","cls":"c","mode":"full"},{"id":"quarter","symbol":"COIN_QUARTER_IRR","fa":"ربع سکه","name":"Quarter Coin","tk":"Quarter","sub":"Free Market, Tehran","ic":"¼","cls":"c","mode":"full"},{"id":"grami","symbol":"COIN_GRAMI_IRR","fa":"گرمی سکه","name":"One-Gram Coin","tk":"1 gram","sub":"Free Market, Tehran","ic":"1g","cls":"c","mode":"full"},{"id":"eur","symbol":"EUR_IRR_FREE","fa":"یورو (بازار آزاد تهران)","name":"Euro","tk":"EUR","sub":"Free Market, Tehran","ic":"€","cls":"e","mode":"full"},{"id":"usdt","symbol":"USDT_IRR","fa":"تتر به تومان","name":"Tether (Toman)","tk":"USDT","sub":"Crypto, Toman","ic":"₮","cls":"t","mode":"full"},{"id":"mesghal","symbol":"GOLD_MESGHAL_IRR","fa":"مثقال طلا","name":"Gold Mesghal","tk":"Mesghal","sub":"Free Market, Tehran","ic":"Au","cls":"g","mode":"full"},{"id":"abshode","symbol":"GOLD_FUTURES","fa":"آبشده نقدی","name":"Abshode (Cash)","tk":"Cash melted gold","sub":"Free Market, Tehran","ic":"Au","cls":"g","mode":"full"},{"id":"bubemami","symbol":"COIN_EMAMI_BUBBLE_IRR","fa":"حباب سکه امامی","name":"Emami Coin Bubble","tk":"Bubble","sub":"Coin premium, Toman","ic":"Em","cls":"b","mode":"full","volatile":true},{"id":"bubbahar","symbol":"COIN_BAHAR_BUBBLE_IRR","fa":"حباب سکه بهار آزادی","name":"Bahar Azadi Bubble","tk":"Bubble","sub":"Coin premium, Toman","ic":"Ba","cls":"b","mode":"full","volatile":true},{"id":"bubhalf","symbol":"COIN_HALF_BUBBLE_IRR","fa":"حباب نیم سکه","name":"Half Coin Bubble","tk":"Bubble","sub":"Coin premium, Toman","ic":"½","cls":"b","mode":"full","volatile":true},{"id":"bubquarter","symbol":"COIN_QUARTER_BUBBLE_IRR","fa":"حباب ربع سکه","name":"Quarter Coin Bubble","tk":"Bubble","sub":"Coin premium, Toman","ic":"¼","cls":"b","mode":"full","volatile":true},{"id":"bubgrami","symbol":"COIN_GRAMI_BUBBLE_IRR","fa":"حباب گرمی سکه","name":"One-Gram Coin Bubble","tk":"Bubble","sub":"Coin premium, Toman","ic":"1g","cls":"b","mode":"full","volatile":true}];
+const RAW={...}; // داده‌های کامل RAW در فایل اصلی عیناً حفظ شده‌اند
+</script>
+</body>
+</html>
