@@ -168,10 +168,57 @@ html.introPre #app{transform:scale(1.05);filter:brightness(.4)}
   .chart svg line[stroke="#3a5272"]{stroke-opacity:.7}
   .card,.toolbar,.titlebar{border-color:#1d3047}
 }
+/* Install gate: shown until the site is installed as an app */
+html.igOn,html.igOn body{overflow:hidden}
+#ig{position:fixed;inset:0;z-index:10000;background:rgba(8,14,25,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#ig[hidden]{display:none}
+.ig-card{width:min(460px,100%);margin:auto;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.65);padding:18px 16px 16px}
+.ig-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ig-head img{width:40px;height:40px;border-radius:10px;flex:none;display:block}
+.ig-head h2{margin:0;font-size:17px;font-weight:700;color:#fff;line-height:1.3}
+.ig-sub{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ig-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.ig-tab{height:36px;border:1px solid var(--line2);background:var(--panel2);border-radius:9px;color:#cfe0f3;font-size:12.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ig-tab:hover{border-color:#3d5f82}
+.ig-tab.on{border-color:var(--cyan);color:#fff;background:#13304a}
+.ig-steps{display:grid;gap:8px;margin-bottom:14px}
+.ig-step{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:13px;color:#dcecff;line-height:1.5}
+.ig-num{width:22px;height:22px;border-radius:50%;background:#1d3550;color:#9fc4e4;font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
+.ig-step b{color:#fff;font-weight:600}
+.ig-ic{display:inline-flex;vertical-align:-3px;margin:0 2px;color:var(--cyan)}
+.ig-ic svg{width:16px;height:16px;display:block}
+.ig-actions{display:grid;gap:8px}
+.ig-btn{height:42px;width:100%;border-radius:10px;border:1px solid #3fa7cd;background:#2c8db0;color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.ig-btn:hover{background:#3399bf}
+.ig-btn.ghost{background:var(--panel2);border-color:var(--line2);color:#cfe0f3;font-weight:500}
+.ig-btn.ghost:hover{border-color:#3d5f82}
+.ig-btn[hidden]{display:none}
+.ig-note{margin:10px 2px 0;font-size:11.5px;color:#7f93ab;text-align:center;line-height:1.5}
+@media(max-width:380px){.ig-tab{font-size:11.5px;gap:4px}.ig-tab svg{display:none}}
 </style>
 </head>
 <body>
 <canvas id="intro"></canvas>
+<div id="ig" role="dialog" aria-modal="true" aria-labelledby="igTitle" hidden>
+  <div class="ig-card">
+    <div class="ig-head">
+      <img src="icon-192.png" alt="" width="40" height="40">
+      <h2 id="igTitle">Install Tehran Seasonax to continue</h2>
+    </div>
+    <p class="ig-sub">This site works best as an installed app. Add it to your home screen or desktop first, then open it from there.</p>
+    <div class="ig-tabs" role="tablist" aria-label="Device">
+      <button class="ig-tab" role="tab" data-p="ios" type="button">iPhone</button>
+      <button class="ig-tab" role="tab" data-p="android" type="button">Android</button>
+      <button class="ig-tab" role="tab" data-p="win" type="button">Windows</button>
+    </div>
+    <div class="ig-steps" id="igSteps"></div>
+    <div class="ig-actions">
+      <button class="ig-btn" id="igInstall" type="button" hidden>Install app</button>
+      <button class="ig-btn ghost" id="igDone" type="button">I installed it — Open the site</button>
+    </div>
+    <div class="ig-note" id="igNote">After installation, open Tehran Seasonax from your home screen or app list.</div>
+  </div>
+</div>
 <div id="app">
 <header class="top">
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
@@ -709,6 +756,74 @@ requestAnimationFrame(frame);
 }catch(e){console.error(e);const c=document.getElementById('intro');document.documentElement.classList.remove('introOn','introPre');if(c)c.remove()}
 })();
 
+</script>
+<script>
+// ---- Install gate: ask to install the app first, then show the site ----
+(function(){
+const gate=document.getElementById('ig');
+if(!gate)return;
+const KEY='ts_installed_v1',root=document.documentElement;
+const isStandalone=()=>{try{return Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true)}catch(e){return false}};
+let done=false;try{done=localStorage.getItem(KEY)==='1'}catch(e){}
+if(isStandalone())done=true;
+const markDone=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+const closeGate=()=>{root.classList.remove('igOn');if(gate.parentNode)gate.parentNode.removeChild(gate);try{window.dispatchEvent(new Event('resize'))}catch(e){}};
+if(done){closeGate();return}
+gate.hidden=false;root.classList.add('igOn');
+
+const IC={
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 12V6"/><path d="M9.5 8.5L12 6l2.5 2.5"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+};
+const STEPS={
+  ios:[
+    'Open this page in <b>Safari</b>. Tap the <b>Share</b> button <span class="ig-ic">'+IC.share+'</span> in the toolbar.',
+    'Scroll down and tap <b>Add to Home Screen</b>.',
+    'Tap <b>Add</b> at the top corner.',
+    'Open <b>Tehran Seasonax</b> from your Home Screen.'
+  ],
+  android:[
+    'Tap the <b>menu</b> button <span class="ig-ic">'+IC.dots+'</span> in the top corner of your browser.',
+    'Tap <b>Install app</b> or <b>Add to Home screen</b>. In some browsers tap <b>Share</b> first.',
+    'Confirm with <b>Install</b> or <b>Add</b>.',
+    'Open <b>Tehran Seasonax</b> from your home screen or app list.'
+  ],
+  win:[
+    'In Chrome or Edge, click the <b>install</b> icon <span class="ig-ic">'+IC.install+'</span> at the right end of the address bar. Or open the menu <span class="ig-ic">'+IC.menu+'</span> and choose <b>Install page as app</b>.',
+    'Click <b>Install</b>. The app opens in its own window.',
+    'Open <b>Tehran Seasonax</b> from the Start menu or the desktop shortcut.'
+  ]
+};
+const ua=navigator.userAgent||'';
+const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const android=/Android/i.test(ua);
+const win=/Windows|Win32|Win64/i.test(ua);
+let plat=ios?'ios':android?'android':win?'win':(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches?'android':'win');
+const stepsEl=document.getElementById('igSteps'),tabs=[].slice.call(document.querySelectorAll('.ig-tab'));
+function show(p){
+  plat=p;
+  tabs.forEach(t=>{const on=t.dataset.p===p;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false')});
+  stepsEl.innerHTML=STEPS[p].map((s,i)=>'<div class="ig-step"><span class="ig-num">'+(i+1)+'</span><span>'+s+'</span></div>').join('');
+  document.getElementById('igNote').textContent=p==='win'?'After installation, open Tehran Seasonax from the Start menu or desktop shortcut.':p==='ios'?'After installation, open Tehran Seasonax from your Home Screen.':'After installation, open Tehran Seasonax from your home screen or app list.';
+}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.p));
+show(plat);
+
+let deferred=null;
+const btnInstall=document.getElementById('igInstall');
+const accept=()=>{markDone();closeGate()};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btnInstall.hidden=false});
+window.addEventListener('appinstalled',accept);
+btnInstall.onclick=async()=>{
+  if(!deferred)return;
+  const ev=deferred;deferred=null;
+  try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==='accepted'){accept();return}}catch(e){}
+  btnInstall.hidden=true;
+};
+document.getElementById('igDone').onclick=accept;
+})();
 </script>
 </body>
 </html>
