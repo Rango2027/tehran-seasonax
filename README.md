@@ -1,12 +1,32 @@
-# Tehran_Seasonax
+# Tehran Seasonax
 
-Seasonality analyzer for 19 Tehran-market assets (Toman, Jalali calendar) plus the TEPIX total index (index points).
+**An Independent Market Seasonality & Historical Analytics Platform for Tehran Financial Markets.**
 
-- `public/index.html` - the whole app (single file, data embedded). Cloudflare serves the `public` folder.
-  The asset list is the `CATALOG` block at the top of its script (add a line there to add an asset).
-- `public/manifest.webmanifest`, `sw.js`, `*.png`, `favicon.ico` - "Add to Home Screen" / "Install app" support (icon = Tehran Seasonax image). The service worker caches nothing.
-- `scripts/update-data.mjs` - nightly: reads each asset's full daily history from [hidevs/tabloo](https://github.com/hidevs/tabloo) and rewrites only the data block of `public/index.html`.
-- `tepix-data/tepix.json` - the ONLY source of the Total Index (TEPIX, شاخص کل): you upload the full history yourself (TSETMC export format `{"indexB2":[...]}`); the updater converts it and embeds it in the page. See `tepix-data/README.md`.
-- `.github/workflows/update-data.yml` - runs every day at 03:00 Tehran time, on demand, and automatically whenever `tepix-data/tepix.json` is pushed; it commits only if the data changed.
+Tehran Seasonax is an independent research project designed and developed by **Jinko** to explore historical price behavior and seasonal patterns across Iranian financial markets.
 
-Data sources: TGJU via Tabloo; Total Index from the file you provide. Prices are informational only.
+The platform provides an interactive environment for analyzing historical market data, identifying recurring seasonal trends, and comparing the performance of different financial assets using the Jalali calendar.
+
+### Market Coverage
+- Foreign Exchange & Digital Currencies
+- Gold & Precious Metals
+- Gold Coins & Market Premiums
+- Tehran Stock Exchange (TEPIX)
+
+### Key Features
+- Historical seasonality analysis
+- Monthly and weekday performance patterns
+- Interactive historical charts
+- Custom date-range analysis
+- Cross-asset seasonal comparisons
+- Historical return and risk statistics
+- Automated market data updates
+
+### Technology
+Built with HTML, CSS, JavaScript, JSON, Node.js, and GitHub Actions.
+
+### Project Purpose
+The goal is to provide a unified analytical platform for studying historical market behavior and seasonal tendencies in Tehran's financial markets through data-driven research and visualization.
+
+**Created, Designed & Developed by Jinko.**
+
+*An independent research project. Historical patterns do not guarantee future performance.*
